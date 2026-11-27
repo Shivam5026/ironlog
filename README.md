@@ -189,7 +189,7 @@ IronLog is a modern fitness application built for gym enthusiasts who want more 
 
 ### External Services
 
-- [ExerciseDB API](https://exercisedb.p.rapidapi.com) — Exercise library data (cached in Redis for 24h)
+- ExerciseDB-compatible API — Exercise library data (configured via `EXERCISE_DB_BASE_URL`, cached in Redis for 24h)
 - [Cloudinary](https://cloudinary.com) — Progress photo storage, optimization, and delivery
 
 ---
@@ -276,7 +276,7 @@ ironlog/
 - [Node.js](https://nodejs.org) (v20+)
 - [PostgreSQL](https://www.postgresql.org) database
 - [Redis](https://redis.io) instance (optional — the app falls back to PostgreSQL when unavailable)
-- An [ExerciseDB API](https://rapidapi.com/justin-WFnsXH_t5/api/exercisedb) key (free tier)
+- An ExerciseDB-compatible API base URL (`EXERCISE_DB_BASE_URL`) for the exercise library
 - A [Cloudinary](https://cloudinary.com) account (free tier) for progress photo storage
 
 ### Clone & Install
@@ -328,13 +328,15 @@ NODE_ENV=development
 CLIENT_URL=http://localhost:5173
 
 DATABASE_URL=postgresql://user:password@localhost:5432/ironlog
+# DIRECT_URL=postgresql://user:password@localhost:5432/ironlog # optional; Prisma CLI prefers this when set
 
 BETTER_AUTH_SECRET=your-secret
 BETTER_AUTH_URL=http://localhost:5000
 
-EXERCISE_DB_API_KEY=your-rapidapi-key
+EXERCISE_DB_BASE_URL=https://your-exercisedb-api-base-url
 
 REDIS_URL=redis://localhost:6379
+# REDIS_ENABLED=false # optional; set false to run without Redis
 
 CLOUDINARY_CLOUD_NAME=your-cloud-name
 CLOUDINARY_API_KEY=your-api-key

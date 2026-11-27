@@ -136,7 +136,7 @@ export function ExerciseDistributionChart() {
     );
   }
 
-  const maxCount = Math.max(...chartData.map((d) => d.count));
+
 
   return (
     <div className="space-y-4">

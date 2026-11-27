@@ -6,7 +6,7 @@
  * update characteristics, so staleTime values are tuned per category.
  */
 
-import type { QueryMeta } from "@tanstack/react-query";
+
 
 // ── Stale Times (ms) ──────────────────────────────────────────────
 

@@ -153,9 +153,13 @@ export function MuscleGroupVolumeChart() {
                   cx="50%"
                   cy="50%"
                   outerRadius={80}
-                  label={({ muscleGroup, volume }) =>
-                    `${muscleGroup}: ${formatVolume(volume)} kg`
-                  }
+                  label={(props) => {
+                    const p = props as unknown as {
+                      name?: string;
+                      value?: number;
+                    };
+                    return `${p.name ?? ""}: ${formatVolume(p.value ?? 0)} kg`;
+                  }}
                   labelLine={false}
                 >
                   {chartData.map((_, i) => (

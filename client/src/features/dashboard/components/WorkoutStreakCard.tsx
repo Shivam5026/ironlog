@@ -1,4 +1,4 @@
-import { Flame, Trophy, Calendar } from "lucide-react";
+import { Flame } from "lucide-react";
 
 import { Card, CardContent } from "@/shared/components/ui/Card";
 import { Skeleton } from "@/shared/components/ui/Skeleton";

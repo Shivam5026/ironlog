@@ -38,6 +38,10 @@ import { recoveryEngineRouter } from "./modules/recovery";
 
 const app = express();
 
+app.get("/health", (_req, res) => {
+  res.status(200).json({ status: "ok" });
+});
+
 app.use(helmet());
 
 app.use(compression());

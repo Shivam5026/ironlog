@@ -35,11 +35,11 @@ export function MonthlyReportCard({ date }: Props) {
   }
 
   if (error) {
-    return <ErrorState message="Failed to load monthly report" />;
+    return <ErrorState title="Failed to load monthly report" />;
   }
 
   if (!data) {
-    return <EmptyState message="No report data available" />;
+    return <EmptyState title="No report data available" />;
   }
 
   return (

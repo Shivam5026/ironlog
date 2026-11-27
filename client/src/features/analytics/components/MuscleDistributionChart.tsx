@@ -31,7 +31,7 @@ const MUSCLE_COLORS: Record<string, string> = {
   Core: "hsl(50, 80%, 50%)",
 };
 
-const COLOR_LIST = Object.values(MUSCLE_COLORS);
+
 
 function ChartTooltip({
   active,

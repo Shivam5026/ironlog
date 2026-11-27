@@ -73,14 +73,14 @@ export function TrainingHeatmap({ range = "weekly" }: Props) {
   }
 
   if (error) {
-    return <ErrorState message="Failed to load training heatmap" />;
+    return <ErrorState title="Failed to load training heatmap" />;
   }
 
   if (!data || data.data.length === 0) {
     return (
       <Card>
         <CardContent className="p-4">
-          <EmptyState message="No training data for this period" />
+          <EmptyState title="No training data for this period" />
         </CardContent>
       </Card>
     );

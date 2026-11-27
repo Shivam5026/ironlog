@@ -2,6 +2,7 @@ import { betterAuth } from "better-auth/minimal";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 
 import { prisma } from "../../config/prisma";
+import { env } from "../../config/env";
 
 export const auth = betterAuth({
   database: prismaAdapter(prisma, {
@@ -14,11 +15,12 @@ export const auth = betterAuth({
     requireEmailVerification: false,
   },
 
-  secret: process.env.BETTER_AUTH_SECRET,
+  secret: env.BETTER_AUTH_SECRET,
 
-  baseURL: process.env.BETTER_AUTH_URL,
+  baseURL: env.BETTER_AUTH_URL,
 
-   trustedOrigins: [
+  trustedOrigins: [
+    env.CLIENT_URL,
     "http://localhost:5173",
   ],
 });
