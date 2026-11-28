@@ -23,4 +23,11 @@ export const auth = betterAuth({
     env.CLIENT_URL,
     "http://localhost:5173",
   ],
+
+  advanced: {
+    defaultCookieAttributes: {
+      sameSite: "none",
+      secure: true,
+    },
+  },
 });
