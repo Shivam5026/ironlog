@@ -38,8 +38,8 @@ export function SetEditor({
   };
 
   return (
-    <div className="flex items-center gap-3">
-      <span className="w-16 shrink-0 text-sm text-muted-foreground">kg</span>
+    <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+      <span className="shrink-0 text-sm text-muted-foreground">kg</span>
       <Input
         type="number"
         min={0}
@@ -51,7 +51,9 @@ export function SetEditor({
         placeholder="0"
         disabled={disabled}
         aria-label="Weight"
+        className="min-w-[4.5rem] text-center"
       />
+      <span className="shrink-0 text-sm text-muted-foreground">reps</span>
       <Input
         type="number"
         min={0}
@@ -63,6 +65,7 @@ export function SetEditor({
         placeholder="0"
         disabled={disabled}
         aria-label="Reps"
+        className="min-w-[3.5rem] text-center"
       />
     </div>
   );

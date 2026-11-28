@@ -35,35 +35,39 @@ export function SetCard({
 }: SetCardProps) {
   return (
     <Card size="sm" className={set.completed ? "opacity-70" : undefined}>
-      <CardContent className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
+      <CardContent className="flex flex-wrap items-center gap-2 sm:gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <CompletedBadge completed={set.completed} />
-          <span className="w-14 shrink-0 text-sm font-medium">
+          <span className="shrink-0 text-sm font-medium">
             Set {index + 1}
-            <span className="block text-xs font-normal text-muted-foreground">/ {total}</span>
+            <span className="text-xs font-normal text-muted-foreground"> / {total}</span>
           </span>
         </div>
 
-        <SetEditor
-          weight={Number(set.weight)}
-          reps={set.reps}
-          disabled={isPending}
-          onWeightCommit={onWeightCommit}
-          onRepsCommit={onRepsCommit}
-        />
+        <div className="min-w-0 flex-1 basis-[12rem]">
+          <SetEditor
+            weight={Number(set.weight)}
+            reps={set.reps}
+            disabled={isPending}
+            onWeightCommit={onWeightCommit}
+            onRepsCommit={onRepsCommit}
+          />
+        </div>
 
-        <SetActions
-          completed={set.completed}
-          isFirst={index === 0}
-          isLast={index === total - 1}
-          canMoveUp={canMoveUp}
-          canMoveDown={canMoveDown}
-          isPending={isPending}
-          onToggleComplete={onToggleComplete}
-          onDelete={onDelete}
-          onMoveUp={onMoveUp}
-          onMoveDown={onMoveDown}
-        />
+        <div className="ml-auto shrink-0">
+          <SetActions
+            completed={set.completed}
+            isFirst={index === 0}
+            isLast={index === total - 1}
+            canMoveUp={canMoveUp}
+            canMoveDown={canMoveDown}
+            isPending={isPending}
+            onToggleComplete={onToggleComplete}
+            onDelete={onDelete}
+            onMoveUp={onMoveUp}
+            onMoveDown={onMoveDown}
+          />
+        </div>
       </CardContent>
     </Card>
   );
